@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOCIALITY | Discover Local</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8faff;color:#172033}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:900;color:#315cf5}
+nav a{margin:0 15px;text-decoration:none;color:#555;font-weight:600}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-weight:bold}
+.primary{background:#315cf5;color:white}
+.hero{padding:75px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;background:linear-gradient(135deg,#f0f4ff,#fff)}
+.hero h1{font-size:58px;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:#315cf5}
+.hero p{font-size:18px;color:#697386;line-height:1.7;margin-bottom:25px}
+.hero-card{background:white;border-radius:25px;padding:30px;box-shadow:0 15px 60px #18294a12}
+.hero-card div{padding:18px;border-bottom:1px solid #eee;font-size:17px}
+section{padding:65px 7%}
+.heading{margin-bottom:30px}
+.heading h2{font-size:32px;margin-bottom:10px}
+.heading p{color:#7a8597}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.category{background:white;padding:25px 10px;text-align:center;border:1px solid #eee;border-radius:18px;cursor:pointer}
+.category:hover{border-color:#315cf5;transform:translateY(-3px)}
+.category span{font-size:30px;display:block;margin-bottom:12px}
+.searchbox{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
+.searchbox input,.searchbox select{padding:15px;border:1px solid #ddd;border-radius:12px;flex:1;min-width:180px;background:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border-radius:20px;border:1px solid #eee;overflow:hidden}
+.cardimg{height:145px;display:grid;place-items:center;font-size:55px;background:#eaf0ff}
+.cardbody{padding:20px}
+.cardbody h3{margin-bottom:10px}
+.cardbody p{color:#7a8597;font-size:14px;margin:8px 0}
+.tag{font-size:11px;color:#315cf5;font-weight:bold}
+.cta{background:#17233d;color:white;border-radius:25px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta p{color:#bfc9dd;margin-top:10px}
+footer{text-align:center;padding:35px;color:#7a8597}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:white;padding:30px;border-radius:20px;width:100%;max-width:450px}
+.modalbox input,.modalbox select{width:100%;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:10px}
+.close{float:right;background:#eee}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr}.hero h1{font-size:43px}
+.categories{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}
+nav{display:none}
+}
+@media(max-width:550px){
+.cards{grid-template-columns:1fr}
+.categories{grid-template-columns:repeat(2,1fr)}
+.cta{flex-direction:column;align-items:flex-start}
+.hero h1{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ SOCIALITY</div>
+<nav>
+<a href="#explore">Explore</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+</nav>
+<button class="primary" onclick="openForm()">＋ Add Business</button>
+</header>
+
+<div class="hero">
+<div>
+<p style="color:#315cf5;font-weight:bold">YOUR NEIGHBOURHOOD, CONNECTED</p>
+<h1>Discover your<br><span>local world.</span></h1>
+<p>Find neighbourhood shops, services and hidden gems near you. Explore your community and support local businesses.</p>
+<button class="primary" onclick="document.getElementById('explore').scrollIntoView()">Explore Businesses →</button>
+<button onclick="openForm()">List Your Business</button>
+</div>
+
+<div class="hero-card">
+<h2 style="margin-bottom:15px">Explore your area</h2>
+<div>🍜 &nbsp; Food & Restaurants</div>
+<div>🩺 &nbsp; Healthcare & Clinics</div>
+<div>🛍️ &nbsp; Shopping & Stores</div>
+<div>🔧 &nbsp; Local Services</div>
+<div>📚 &nbsp; Education & Coaching</div>
+</div>
+</div>
+
+<section id="categories">
+<div class="heading">
+<h2>Explore Categories</h2>
+<p>Discover services that make your neighbourhood special.</p>
+</div>
+
+<div class="categories">
+<div class="category" onclick="filter('Food')"><span>🍜</span>Food</div>
+<div class="category" onclick="filter('Healthcare')"><span>🩺</span>Healthcare</div>
+<div class="category" onclick="filter('Shopping')"><span>🛍️</span>Shopping</div>
+<div class="category" onclick="filter('Services')"><span>🔧</span>Services</div>
+<div class="category" onclick="filter('Education')"><span>📚</span>Education</div>
+<div class="category" onclick="filter('Beauty')"><span>✨</span>Beauty</div>
+</div>
+</section>
+
+<section id="explore" style="background:#f1f5fb">
+<div class="heading">
+<h2>Discover Local Favourites</h2>
+<p>Explore businesses around your community.</p>
+</div>
+
+<div class="searchbox">
+<input id="search" placeholder="Search businesses..." oninput="searchCards()">
+<select id="location" onchange="searchCards()">
+<option value="">All Locations</option>
+<option>Baruipur</option>
+<option>Kolkata</option>
+<option>Barasat</option>
+</select>
+<button class="primary" onclick="searchCards()">Search</button>
+</div>
+
+<div class="cards" id="cards">
+
+<div class="card" data-name="sample bengali cafe" data-category="Food" data-location="Baruipur">
+<div class="cardimg">🍛</div>
+<div class="cardbody">
+<span class="tag">DEMO LISTING</span>
+<h3>Sample Bengali Café</h3>
+<p>🍜 Food & Restaurant</p>
+<p>📍 Baruipur, West Bengal</p>
+</div>
+</div>
+
+<div class="card" data-name="sample care clinic" data-category="Healthcare" data-location="Kolkata">
+<div class="cardimg" style="background:#e3f8ef">🩺</div>
+<div class="cardbody">
+<span class="tag">DEMO LISTING</span>
+<h3>Sample Care Clinic</h3>
+<p>Healthcare</p>
+<p>📍 Kolkata, West Bengal</p>
+</div>
+</div>
+
+<div class="card" data-name="sample local store" data-category="Shopping" data-location="Barasat">
+<div class="cardimg" style="background:#fff0df">🛍️</div>
+<div class="cardbody">
+<span class="tag">DEMO LISTING</span>
+<h3>Sample Local Store</h3>
+<p>Shopping</p>
+<p>📍 Barasat, West Bengal</p>
+</div>
+</div>
+
+<div class="card" data-name="sample repair hub" data-category="Services" data-location="Baruipur">
+<div class="cardimg" style="background:#f0eaff">🔧</div>
+<div class="cardbody">
+<span class="tag">DEMO LISTING</span>
+<h3>Sample Repair Hub</h3>
+<p>Local Services</p>
+<p>📍 Baruipur, West Bengal</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="cta">
+<div>
+<h2>Own a local business?</h2>
+<p>Help your neighbourhood discover your business.</p>
+</div>
+<button class="primary" onclick="openForm()">＋ Add Your Business</button>
+</div>
+</section>
+
+<footer>
+<h2 class="logo">✦ SOCIALITY</h2>
+<p style="margin-top:12px">Discover Local. Connect Community.</p>
+<p style="margin-top:8px">West Bengal Pilot · Prototype Demo</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeForm()">✕</button>
+<h2>Add Your Business</h2>
+<form onsubmit="preview(event)">
+<input id="businessName" placeholder="Business Name" required>
+<select id="businessCategory" required>
+<option value="">Choose Category</option>
+<option>Food</option>
+<option>Healthcare</option>
+<option>Shopping</option>
+<option>Services</option>
+<option>Education</option>
+<option>Beauty</option>
+</select>
+<input id="businessLocation" placeholder="Area / City" required>
+<input placeholder="Phone number (optional)">
+<button class="primary" type="submit">Preview Listing</button>
+</form>
+<p id="result" style="margin-top:15px;color:green"></p>
+</div>
+</div>
+
+<script>
+function openForm(){document.getElementById('modal').style.display='flex'}
+function closeForm(){document.getElementById('modal').style.display='none'}
+
+function searchCards(){
+let q=document.getElementById('search').value.toLowerCase();
+let loc=document.getElementById('location').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+let match=c.dataset.name.includes(q)||c.textContent.toLowerCase().includes(q);
+let locationMatch=!loc||c.dataset.location.toLowerCase()===loc;
+c.style.display=match&&locationMatch?'':'none';
+});
+}
+
+function filter(category){
+document.getElementById('search').value=category;
+searchCards();
+document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+}
+
+function preview(e){
+e.preventDefault();
+document.getElementById('result').textContent=
+'Preview created: '+document.getElementById('businessName').value+
+' · '+document.getElementById('businessCategory').value+
+' · '+document.getElementById('businessLocation').value+
+'. Demo only — not saved online.';
+}
+</script>
+
+</body>
+</html>
